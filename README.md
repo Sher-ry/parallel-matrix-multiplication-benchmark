@@ -105,7 +105,7 @@ parallel_matrix_multiplication_benchmark/
 │   └── plot_results.py         # Zero-dependency SVG report chart generator
 ├── gui/
 │   ├── server.py               # Zero-dependency local HTTP wrapper for matmul_bench
-│   └── index.html              # Interactive dark-mode dashboard with PNG/CSV export
+│   └── index.html              # Minimal local web UI with offline chart & PNG/CSV export
 └── results/
     ├── benchmark.csv           # Measured benchmark dataset
     └── plots/                  # Generated SVG charts
@@ -180,11 +180,10 @@ make gui
 # Then open http://127.0.0.1:8765 in your browser
 ```
 
-Dashboard capabilities:
-- **One-click Viva Presets:** Thread Scaling (`1..32`), All 8 Kernels Showdown, CPU Affinity (`none` vs. `physical` vs. `packed`), and False Sharing comparison.
+UI features:
+- **Simple Controls:** Choose algorithms, matrix size, thread-count list, tile size `B`, CPU affinity policy, trial count, and verification.
 - **Load Saved Data:** Inspect `results/benchmark.csv` directly in the browser.
-- **Live Offline Charts:** High-DPI Canvas plots for Throughput (GFLOPS), Speedup, Parallel Efficiency (%), and OS Context Switches, with vertical hardware markers at physical core and logical SMT boundaries.
-- **Export:** Download results as CSV or save individual charts as PNG images for slides/reports.
+- **Offline Chart & Table:** Switch between GFLOPS, Speedup, Parallel Efficiency (%), and OS Context Switches (with physical-core and SMT markers), and export PNG or CSV.
 
 ---
 

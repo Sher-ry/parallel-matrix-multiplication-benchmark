@@ -3,411 +3,332 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Parallel Matrix Multiplication Benchmark — OS Dashboard</title>
+<title>Parallel Matrix Multiplication Benchmark</title>
 <style>
-  :root {
-    --bg: #0b1120;
-    --panel: #111827;
-    --panel-alt: #1e293b;
-    --border: #263248;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --accent-2: #6366f1;
-    --green: #10b981;
-    --amber: #f59e0b;
-    --red: #ef4444;
-    --radius: 12px;
-  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.45;
-    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #fafafa;
+    color: #171717;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 20px 48px;
   }
   header {
-    background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
-    border-bottom: 1px solid var(--border);
-    padding: 18px 28px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e5e5e5;
+    margin-bottom: 20px;
   }
   header h1 {
     font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
-  header p {
-    font-size: 0.84rem;
-    color: var(--muted);
-    margin-top: 2px;
+  .meta {
+    margin-top: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: #525252;
   }
-  .hw-pill {
-    background: rgba(15, 23, 42, 0.8);
-    border: 1px solid #334155;
-    border-radius: 999px;
-    padding: 8px 14px;
-    font-size: 0.8rem;
-    color: #cbd5e1;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .hw-pill strong { color: var(--accent); }
-  .layout {
-    display: grid;
-    grid-template-columns: 330px 1fr;
-    gap: 20px;
-    padding: 20px 24px 36px;
-    max-width: 1560px;
-    margin: 0 auto;
-  }
-  @media (max-width: 1020px) {
-    .layout { grid-template-columns: 1fr; }
-  }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+
+  .section {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
     padding: 16px 18px;
+    margin-bottom: 18px;
   }
-  .card h2 {
-    font-size: 0.92rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #cbd5e1;
-    margin-bottom: 12px;
+  .section-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
   }
-  .sidebar { display: flex; flex-direction: column; gap: 16px; }
-  .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .preset-btn {
-    background: var(--panel-alt);
-    color: var(--text);
-    border: 1px solid #334155;
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 0.78rem;
+  .section-title {
+    font-size: 13px;
     font-weight: 600;
-    cursor: pointer;
-    text-align: left;
-    transition: border-color 0.15s, background 0.15s;
+    color: #262626;
   }
-  .preset-btn:hover { border-color: var(--accent); background: #24334d; }
-  .preset-btn span { display: block; font-weight: 400; font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
-  .field { margin-bottom: 12px; }
+
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 780px) {
+    .controls-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   .field label {
     display: block;
-    font-size: 0.78rem;
-    color: var(--muted);
-    margin-bottom: 5px;
-    font-weight: 600;
+    font-size: 12px;
+    color: #525252;
+    margin-bottom: 4px;
   }
   select, input[type="text"], input[type="number"] {
     width: 100%;
-    background: #0f172a;
-    color: var(--text);
-    border: 1px solid #334155;
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 0.85rem;
+    padding: 6px 8px;
+    border: 1px solid #d4d4d4;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #171717;
+    font-size: 13px;
+    font-family: inherit;
   }
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .algo-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
-  .algo-item {
+  select:focus, input:focus {
+    outline: none;
+    border-color: #171717;
+  }
+
+  .algos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 10px 0 14px;
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 14px;
+  }
+  .algo-opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    color: #262626;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-group {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.82rem;
-    padding: 5px 8px;
-    border-radius: 7px;
-    background: #0f172a;
-    border: 1px solid #1e293b;
+    flex-wrap: wrap;
+  }
+  button {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid #d4d4d4;
+    background: #ffffff;
+    color: #171717;
     cursor: pointer;
   }
-  .algo-item:hover { border-color: #334155; }
-  .swatch { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-  .btn {
-    border: none;
-    border-radius: 8px;
-    padding: 9px 14px;
-    font-size: 0.84rem;
+  button:hover:not(:disabled) { background: #f5f5f5; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.primary {
+    background: #171717;
+    border-color: #171717;
+    color: #ffffff;
+  }
+  button.primary:hover:not(:disabled) { background: #333333; }
+  button.tab {
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+  button.tab.active {
+    background: #171717;
+    border-color: #171717;
+    color: #ffffff;
+  }
+
+  .status {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: #525252;
+  }
+
+  .chart-wrap {
+    width: 100%;
+    height: 340px;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    max-height: 380px;
+    overflow-y: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #eeeeee;
+    text-align: right;
+    white-space: nowrap;
+  }
+  th {
+    position: sticky;
+    top: 0;
+    background: #fafafa;
     font-weight: 600;
-    cursor: pointer;
-    transition: opacity 0.15s, transform 0.1s;
+    color: #404040;
+    border-bottom: 1px solid #d4d4d4;
   }
-  .btn:active { transform: translateY(1px); }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-primary { background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff; flex: 1; }
-  .btn-danger { background: #dc2626; color: #fff; }
-  .btn-ghost { background: var(--panel-alt); color: var(--text); border: 1px solid #334155; font-size: 0.78rem; padding: 6px 10px; }
-  .progress-wrap { margin-top: 10px; }
-  .progress-bar {
-    width: 100%; height: 7px; background: #0f172a; border-radius: 99px; overflow: hidden;
-    border: 1px solid #1e293b;
-  }
-  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--green)); transition: width 0.2s; }
-  .status-text { font-size: 0.77rem; color: var(--muted); margin-top: 6px; min-height: 1.2em; }
-
-  .main { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-  .kpi {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-  }
-  .kpi .k-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-  .kpi .k-val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; color: #f8fafc; }
-  .kpi .k-sub { font-size: 0.74rem; color: var(--accent); margin-top: 2px; }
-
-  .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media (max-width: 1200px) { .charts-grid { grid-template-columns: 1fr; } }
-  .chart-canvas-wrap { position: relative; width: 100%; height: 320px; }
-  canvas { width: 100%; height: 100%; display: block; border-radius: 8px; background: #0f172a; }
-
-  .table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-  th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid #1e293b; white-space: nowrap; }
-  th { position: sticky; top: 0; background: #172033; color: #cbd5e1; font-weight: 600; z-index: 1; }
   th:first-child, td:first-child { text-align: left; }
-  tr:hover td { background: rgba(56, 189, 248, 0.05); }
-  .badge {
-    display: inline-block; padding: 2px 7px; border-radius: 99px; font-size: 0.7rem; font-weight: 700;
-  }
-  .badge-pass { background: rgba(16, 185, 129, 0.16); color: #34d399; }
-  .badge-fail { background: rgba(239, 68, 68, 0.18); color: #f87171; }
-  .badge-na { background: rgba(148, 163, 184, 0.14); color: #94a3b8; }
-  .tab-group { display: inline-flex; gap: 4px; }
-  .tab-btn {
-    background: #0f172a; color: var(--muted); border: 1px solid #334155;
-    border-radius: 6px; padding: 3px 9px; font-size: 0.72rem; cursor: pointer; font-weight: 600;
-  }
-  .tab-btn.active { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
+  tbody tr:hover { background: #fafafa; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .pass { color: #15803d; font-weight: 600; }
+  .fail { color: #b91c1c; font-weight: 600; }
+  .muted { color: #737373; }
 </style>
 </head>
 <body>
-
-<header>
-  <div>
+<div class="container">
+  <header>
     <h1>Parallel Matrix Multiplication Benchmark</h1>
-    <p>C++17 &amp; POSIX pthreads · Isolated Subprocess Execution · OS Performance &amp; Cache Analysis</p>
-  </div>
-  <div class="hw-pill" id="hwPill">Detecting CPU topology...</div>
-</header>
+    <div class="meta" id="hwMeta">Detecting CPU topology...</div>
+  </header>
 
-<div class="layout">
-  <aside class="sidebar">
-    <div class="card">
-      <h2>Quick Viva Presets</h2>
-      <div class="presets">
-        <button class="preset-btn" onclick="applyPreset('scaling')">
-          Thread Scaling
-          <span>T=1..32 on N=512</span>
-        </button>
-        <button class="preset-btn" onclick="applyPreset('algos')">
-          All 8 Kernels
-          <span>N=512, T=4 showdown</span>
-        </button>
-        <button class="preset-btn" onclick="applyPreset('affinity')">
-          CPU Affinity
-          <span>none vs physical vs SMT</span>
-        </button>
-        <button class="preset-btn" onclick="applyPreset('false_sharing')">
-          False Sharing
-          <span>Cache-line ping-pong</span>
-        </button>
-      </div>
-      <div class="btn-row" style="margin-top:10px;">
-        <button class="btn btn-ghost" style="width:100%;" onclick="loadSavedCsv()">Load Saved results/benchmark.csv</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Benchmark Configuration</h2>
+  <section class="section">
+    <div class="controls-grid">
       <div class="field">
-        <label>Algorithms</label>
-        <div class="algo-list" id="algoList"></div>
+        <label for="sizeInput">Matrix Size (N × N)</label>
+        <select id="sizeInput">
+          <option value="128">128</option>
+          <option value="256">256</option>
+          <option value="512" selected>512</option>
+          <option value="1024">1024</option>
+          <option value="2048">2048</option>
+        </select>
       </div>
-
-      <div class="row-2">
-        <div class="field">
-          <label for="sizeInput">Matrix Size (N × N)</label>
-          <select id="sizeInput">
-            <option value="128">128 × 128</option>
-            <option value="256">256 × 256</option>
-            <option value="512" selected>512 × 512</option>
-            <option value="1024">1024 × 1024</option>
-            <option value="2048">2048 × 2048</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="blockInput">Tile Size (B)</label>
-          <select id="blockInput">
-            <option value="8">8</option>
-            <option value="16">16</option>
-            <option value="32" selected>32 (L1d fit)</option>
-            <option value="64">64</option>
-            <option value="128">128</option>
-          </select>
-        </div>
-      </div>
-
       <div class="field">
-        <label for="threadsInput">Thread Counts (comma-separated)</label>
+        <label for="threadsInput">Threads (comma list)</label>
         <input id="threadsInput" type="text" value="1, 2, 4, 6, 8, 16" />
       </div>
-
-      <div class="row-2">
-        <div class="field">
-          <label for="affinityInput">CPU Affinity</label>
-          <select id="affinityInput">
-            <option value="physical" selected>physical (cores first)</option>
-            <option value="none">none (Linux CFS)</option>
-            <option value="packed">packed (SMT siblings)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="trialsInput">Timed Trials</label>
-          <input id="trialsInput" type="number" min="1" max="20" value="3" />
-        </div>
+      <div class="field">
+        <label for="blockInput">Tile Size (B)</label>
+        <select id="blockInput">
+          <option value="8">8</option>
+          <option value="16">16</option>
+          <option value="32" selected>32</option>
+          <option value="64">64</option>
+          <option value="128">128</option>
+        </select>
       </div>
-
-      <div class="field" style="display:flex;align-items:center;gap:8px;margin-top:4px;">
-        <input id="verifyInput" type="checkbox" checked />
-        <label for="verifyInput" style="margin:0;cursor:pointer;">Verify numerical correctness against reference</label>
+      <div class="field">
+        <label for="affinityInput">CPU Affinity</label>
+        <select id="affinityInput">
+          <option value="physical" selected>physical</option>
+          <option value="none">none (CFS)</option>
+          <option value="packed">packed (SMT)</option>
+        </select>
       </div>
-
-      <div class="btn-row">
-        <button class="btn btn-primary" id="runBtn" onclick="runQueue()">Run Benchmark</button>
-        <button class="btn btn-danger" id="stopBtn" onclick="stopRun()" disabled>Stop</button>
-      </div>
-
-      <div class="progress-wrap">
-        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-        <div class="status-text" id="statusText">Ready. Select options or a preset and click Run.</div>
+      <div class="field">
+        <label for="trialsInput">Trials</label>
+        <input id="trialsInput" type="number" min="1" max="20" value="3" />
       </div>
     </div>
-  </aside>
 
-  <main class="main">
-    <section class="kpi-grid">
-      <div class="kpi">
-        <div class="k-label">Peak Throughput</div>
-        <div class="k-val" id="kpiGflops">—</div>
-        <div class="k-sub" id="kpiGflopsSub">Run a benchmark</div>
-      </div>
-      <div class="kpi">
-        <div class="k-label">Best Speedup</div>
-        <div class="k-val" id="kpiSpeedup">—</div>
-        <div class="k-sub" id="kpiSpeedupSub">vs 1-thread baseline</div>
-      </div>
-      <div class="kpi">
-        <div class="k-label">Fastest Median Time</div>
-        <div class="k-val" id="kpiFastest">—</div>
-        <div class="k-sub" id="kpiFastestSub">—</div>
-      </div>
-      <div class="kpi">
-        <div class="k-label">Verification</div>
-        <div class="k-val" id="kpiVerify">—</div>
-        <div class="k-sub" id="kpiVerifySub">Numerical accuracy</div>
-      </div>
-    </section>
+    <div class="algos" id="algoList"></div>
 
-    <section class="charts-grid">
-      <div class="card">
-        <h2>
-          <span id="chart1Title">Throughput vs. Thread Count</span>
-          <span class="tab-group">
-            <button class="tab-btn active" id="modeGflops" onclick="setChart1Mode('gflops')">GFLOPS</button>
-            <button class="tab-btn" id="modeSpeedup" onclick="setChart1Mode('speedup')">Speedup</button>
-            <button class="tab-btn" onclick="downloadCanvas('chart1', 'throughput_scaling.png')">PNG</button>
-          </span>
-        </h2>
-        <div class="chart-canvas-wrap">
-          <canvas id="chart1"></canvas>
-        </div>
+    <div class="actions">
+      <div class="btn-group">
+        <button class="primary" id="runBtn" onclick="runBenchmark()">Run</button>
+        <button id="stopBtn" onclick="stopRun()" disabled>Stop</button>
+        <button onclick="loadSavedCsv()">Load benchmark.csv</button>
+        <button onclick="clearResults()">Clear</button>
+        <label class="algo-opt" style="margin-left:6px;">
+          <input id="verifyInput" type="checkbox" checked />
+          Verify output
+        </label>
       </div>
+      <div class="status" id="statusText">Ready</div>
+    </div>
+  </section>
 
-      <div class="card">
-        <h2>
-          <span id="chart2Title">OS Context Switches vs. Threads</span>
-          <span class="tab-group">
-            <button class="tab-btn active" id="modeCtx" onclick="setChart2Mode('ctx')">Ctx Switches</button>
-            <button class="tab-btn" id="modeEff" onclick="setChart2Mode('efficiency')">Efficiency %</button>
-            <button class="tab-btn" onclick="downloadCanvas('chart2', 'os_scheduler_metrics.png')">PNG</button>
-          </span>
-        </h2>
-        <div class="chart-canvas-wrap">
-          <canvas id="chart2"></canvas>
-        </div>
+  <section class="section">
+    <div class="section-head">
+      <span class="section-title" id="chartTitle">Throughput (GFLOPS) vs. Threads</span>
+      <div class="btn-group">
+        <button class="tab active" data-mode="gflops" onclick="setMode('gflops')">GFLOPS</button>
+        <button class="tab" data-mode="speedup" onclick="setMode('speedup')">Speedup</button>
+        <button class="tab" data-mode="efficiency" onclick="setMode('efficiency')">Efficiency %</button>
+        <button class="tab" data-mode="ctx" onclick="setMode('ctx')">Context Switches</button>
+        <button class="tab" onclick="savePng()">Save PNG</button>
       </div>
-    </section>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="chart"></canvas>
+    </div>
+  </section>
 
-    <section class="card">
-      <h2>
-        <span>Benchmark Results (<span id="rowCount">0</span> runs)</span>
-        <span class="tab-group">
-          <button class="btn btn-ghost" onclick="exportCsv()">Export CSV</button>
-          <button class="btn btn-ghost" onclick="clearResults()">Clear</button>
-        </span>
-      </h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Algorithm</th>
-              <th>N</th>
-              <th>Threads</th>
-              <th>Block</th>
-              <th>Affinity</th>
-              <th>Median (ms)</th>
-              <th>StdDev</th>
-              <th>GFLOPS</th>
-              <th>Speedup</th>
-              <th>Eff %</th>
-              <th>User / Sys (ms)</th>
-              <th>Ctx (Vol/Inv)</th>
-              <th>Verify</th>
-            </tr>
-          </thead>
-          <tbody id="resultsBody">
-            <tr><td colspan="13" style="text-align:center;color:var(--muted);padding:26px;">No runs yet. Click <strong>Run Benchmark</strong> or load saved CSV results.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+  <section class="section">
+    <div class="section-head">
+      <span class="section-title">Results (<span id="rowCount">0</span>)</span>
+      <button class="tab" onclick="exportCsv()">Export CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Algorithm</th>
+            <th>N</th>
+            <th>T</th>
+            <th>B</th>
+            <th>Affinity</th>
+            <th>Median (ms)</th>
+            <th>StdDev</th>
+            <th>GFLOPS</th>
+            <th>Speedup</th>
+            <th>Eff %</th>
+            <th>User / Sys (ms)</th>
+            <th>Ctx (Vol/Inv)</th>
+            <th>Verify</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody">
+          <tr><td colspan="13" class="muted" style="text-align:center;padding:24px;">No benchmark data yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 </div>
 
 <script>
 const COLORS = {
-  seq_naive: '#94a3b8',
-  seq_ikj: '#60a5fa',
-  seq_tiled: '#38bdf8',
-  pthread_naive: '#f59e0b',
-  pthread_ikj: '#10b981',
-  pthread_tiled: '#6366f1',
-  pthread_pool: '#ec4899',
-  pthread_false_sharing: '#ef4444',
+  seq_naive: '#737373',
+  seq_ikj: '#0369a1',
+  seq_tiled: '#0891b2',
+  pthread_naive: '#b45309',
+  pthread_ikj: '#15803d',
+  pthread_tiled: '#1d4ed8',
+  pthread_pool: '#7e22ce',
+  pthread_false_sharing: '#b91c1c',
 };
 
 let sysInfo = { physical_cores: 4, logical_cpus: 8 };
 let algoCatalog = [];
 let results = [];
-let chart1Mode = 'gflops';
-let chart2Mode = 'ctx';
+let mode = 'gflops';
 let abortFlag = false;
 
 async function init() {
@@ -418,93 +339,57 @@ async function init() {
     ]);
     if (!sysRes.error) {
       sysInfo = sysRes;
-      document.getElementById('hwPill').innerHTML =
-        `<strong>${sysInfo.model_name}</strong>` +
-        `<span>${sysInfo.physical_cores}C / ${sysInfo.logical_cpus}T</span>` +
-        `<span>L1d ${sysInfo.l1d_cache} · L2 ${sysInfo.l2_cache} · L3 ${sysInfo.l3_cache}</span>` +
-        `<span>${sysInfo.total_ram_gb.toFixed(1)} GiB RAM</span>`;
+      document.getElementById('hwMeta').textContent =
+        `${sysInfo.model_name} | ${sysInfo.physical_cores} cores / ${sysInfo.logical_cpus} threads | ` +
+        `L1d ${sysInfo.l1d_cache} · L2 ${sysInfo.l2_cache} · L3 ${sysInfo.l3_cache} | ${sysInfo.total_ram_gb.toFixed(1)} GiB RAM`;
     }
     if (Array.isArray(algoRes)) {
       algoCatalog = algoRes;
-      renderAlgoCheckboxes(['pthread_ikj', 'pthread_tiled', 'pthread_pool']);
+      const defaults = new Set(['pthread_ikj', 'pthread_tiled', 'pthread_pool']);
+      const box = document.getElementById('algoList');
+      box.innerHTML = '';
+      for (const a of algoCatalog) {
+        const label = document.createElement('label');
+        label.className = 'algo-opt';
+        label.title = a.description;
+        label.innerHTML =
+          `<input type="checkbox" value="${a.id}" ${defaults.has(a.id) ? 'checked' : ''} />` +
+          `<span class="dot" style="background:${COLORS[a.id] || '#171717'}"></span>` +
+          `<span class="mono">${a.id}</span>`;
+        box.appendChild(label);
+      }
     }
   } catch (e) {
-    document.getElementById('hwPill').textContent = 'Backend error: ' + e.message;
+    document.getElementById('hwMeta').textContent = 'Error connecting to local server: ' + e.message;
   }
-  redrawAll();
-  window.addEventListener('resize', redrawAll);
+  render();
+  window.addEventListener('resize', render);
 }
 
-function renderAlgoCheckboxes(selectedIds) {
-  const box = document.getElementById('algoList');
-  box.innerHTML = '';
-  for (const a of algoCatalog) {
-    const checked = selectedIds.includes(a.id) ? 'checked' : '';
-    const color = COLORS[a.id] || '#38bdf8';
-    const el = document.createElement('label');
-    el.className = 'algo-item';
-    el.title = a.description;
-    el.innerHTML = `
-      <input type="checkbox" value="${a.id}" ${checked} />
-      <span class="swatch" style="background:${color}"></span>
-      <span>${a.label}</span>
-    `;
-    box.appendChild(el);
-  }
-}
-
-function getSelectedAlgos() {
-  return [...document.querySelectorAll('#algoList input:checked')].map(i => i.value);
-}
-
-function applyPreset(name) {
-  if (name === 'scaling') {
-    renderAlgoCheckboxes(['pthread_ikj', 'pthread_tiled', 'pthread_pool']);
-    document.getElementById('sizeInput').value = '512';
-    document.getElementById('threadsInput').value = '1, 2, 4, 6, 8, 16, 32';
-    document.getElementById('blockInput').value = '32';
-    document.getElementById('affinityInput').value = 'physical';
-    document.getElementById('trialsInput').value = '3';
-  } else if (name === 'algos') {
-    renderAlgoCheckboxes(algoCatalog.map(a => a.id));
-    document.getElementById('sizeInput').value = '512';
-    document.getElementById('threadsInput').value = '4';
-    document.getElementById('blockInput').value = '32';
-    document.getElementById('affinityInput').value = 'physical';
-    document.getElementById('trialsInput').value = '3';
-  } else if (name === 'affinity') {
-    runAffinityComparisonPreset();
-    return;
-  } else if (name === 'false_sharing') {
-    renderAlgoCheckboxes(['pthread_ikj', 'pthread_tiled', 'pthread_false_sharing']);
-    document.getElementById('sizeInput').value = '512';
-    document.getElementById('threadsInput').value = '1, 2, 4, 8';
-    document.getElementById('blockInput').value = '32';
-    document.getElementById('affinityInput').value = 'physical';
-    document.getElementById('trialsInput').value = '3';
-  }
-  runQueue();
-}
-
-async function runAffinityComparisonPreset() {
-  const jobs = [];
-  for (const aff of ['none', 'physical', 'packed']) {
-    for (const t of [2, 4, 6, 8]) {
-      jobs.push({ algo: 'pthread_tiled', size: 512, threads: t, block: 32, affinity: aff, warmup: 1, trials: 3, verify: false });
-    }
-  }
-  await executeJobs(jobs, true);
+function setMode(next) {
+  mode = next;
+  document.querySelectorAll('button.tab[data-mode]').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === mode);
+  });
+  const titles = {
+    gflops: 'Throughput (GFLOPS) vs. Threads',
+    speedup: 'Speedup vs. Threads',
+    efficiency: 'Parallel Efficiency (%) vs. Threads',
+    ctx: 'OS Context Switches vs. Threads',
+  };
+  document.getElementById('chartTitle').textContent = titles[mode];
+  render();
 }
 
 function stopRun() {
   abortFlag = true;
-  document.getElementById('statusText').textContent = 'Stopping after current subprocess finishes...';
+  document.getElementById('statusText').textContent = 'Stopping after current run...';
 }
 
-async function runQueue() {
-  const algos = getSelectedAlgos();
+async function runBenchmark() {
+  const algos = [...document.querySelectorAll('#algoList input:checked')].map(i => i.value);
   if (!algos.length) {
-    alert('Select at least one algorithm.');
+    document.getElementById('statusText').textContent = 'Select at least one algorithm.';
     return;
   }
   const size = parseInt(document.getElementById('sizeInput').value, 10);
@@ -512,44 +397,34 @@ async function runQueue() {
   const affinity = document.getElementById('affinityInput').value;
   const trials = parseInt(document.getElementById('trialsInput').value, 10) || 3;
   const verify = document.getElementById('verifyInput').checked;
-  const threadList = document.getElementById('threadsInput').value
+  const threads = document.getElementById('threadsInput').value
     .split(',')
     .map(s => parseInt(s.trim(), 10))
     .filter(n => Number.isFinite(n) && n >= 1 && n <= 64);
 
-  if (!threadList.length) {
-    alert('Enter at least one valid thread count (1–64).');
+  if (!threads.length) {
+    document.getElementById('statusText').textContent = 'Enter valid thread counts (1-64).';
     return;
   }
 
   const jobs = [];
   for (const algo of algos) {
     const meta = algoCatalog.find(a => a.id === algo);
-    const tSet = meta && !meta.is_parallel ? [1] : threadList;
-    for (const t of tSet) {
+    const tList = meta && !meta.is_parallel ? [1] : threads;
+    for (const t of tList) {
       jobs.push({ algo, size, threads: t, block, affinity, warmup: 1, trials, verify });
     }
   }
-  await executeJobs(jobs, false);
-}
 
-async function executeJobs(jobs, clearFirst) {
   abortFlag = false;
-  if (clearFirst) results = [];
-
-  const runBtn = document.getElementById('runBtn');
-  const stopBtn = document.getElementById('stopBtn');
-  const fill = document.getElementById('progressFill');
-  const status = document.getElementById('statusText');
-
-  runBtn.disabled = true;
-  stopBtn.disabled = false;
+  document.getElementById('runBtn').disabled = true;
+  document.getElementById('stopBtn').disabled = false;
 
   for (let i = 0; i < jobs.length; i++) {
     if (abortFlag) break;
     const j = jobs[i];
-    status.textContent = `[${i + 1}/${jobs.length}] Running ${j.algo} (N=${j.size}, T=${j.threads}, B=${j.block}, aff=${j.affinity})...`;
-    fill.style.width = `${(i / jobs.length) * 100}%`;
+    document.getElementById('statusText').textContent =
+      `Running ${i + 1}/${jobs.length}: ${j.algo} (N=${j.size}, T=${j.threads}, B=${j.block}, ${j.affinity})`;
 
     try {
       const resp = await fetch('/api/run', {
@@ -559,214 +434,140 @@ async function executeJobs(jobs, clearFirst) {
       });
       const data = await resp.json();
       if (!resp.ok || data.error) {
-        status.textContent = 'Error: ' + (data.error || resp.statusText);
+        document.getElementById('statusText').textContent = 'Error: ' + (data.error || resp.statusText);
         break;
       }
       results.push(data);
-      redrawAll();
+      render();
     } catch (err) {
-      status.textContent = 'Request failed: ' + err.message;
+      document.getElementById('statusText').textContent = 'Request error: ' + err.message;
       break;
     }
   }
 
-  fill.style.width = abortFlag ? fill.style.width : '100%';
-  status.textContent = abortFlag
-    ? `Stopped (${results.length} total results kept).`
-    : `Completed ${jobs.length} run(s). Total results: ${results.length}.`;
-  runBtn.disabled = false;
-  stopBtn.disabled = true;
+  document.getElementById('statusText').textContent = abortFlag
+    ? `Stopped (${results.length} results)`
+    : `Done (${results.length} results)`;
+  document.getElementById('runBtn').disabled = false;
+  document.getElementById('stopBtn').disabled = true;
 }
 
 async function loadSavedCsv() {
-  const status = document.getElementById('statusText');
-  status.textContent = 'Loading results/benchmark.csv...';
   try {
     const data = await fetch('/api/saved-csv').then(r => r.json());
     if (data.error) throw new Error(data.error);
     if (!data.rows.length) {
-      status.textContent = 'No saved results/benchmark.csv found yet. Run scripts/run_benchmarks.sh first.';
+      document.getElementById('statusText').textContent = 'No results/benchmark.csv found.';
       return;
     }
     results = data.rows;
-    status.textContent = `Loaded ${results.length} saved rows from results/benchmark.csv.`;
-    redrawAll();
+    document.getElementById('statusText').textContent = `Loaded ${results.length} rows from benchmark.csv`;
+    render();
   } catch (e) {
-    status.textContent = 'Failed to load CSV: ' + e.message;
+    document.getElementById('statusText').textContent = 'Failed to load CSV: ' + e.message;
   }
 }
 
 function clearResults() {
   results = [];
-  document.getElementById('progressFill').style.width = '0%';
-  document.getElementById('statusText').textContent = 'Cleared results.';
-  redrawAll();
+  document.getElementById('statusText').textContent = 'Cleared';
+  render();
 }
 
-function computeDerived(rows) {
-  // Find 1-thread baseline per (algorithm, matrix_size) or fallback to seq_ikj/seq_naive at same size
-  const baselines = new Map();
+function enrich(rows) {
+  const baseByAlgo = new Map();
+  const baseBySize = new Map();
   for (const r of rows) {
     if (r.threads === 1) {
       const key = `${r.algorithm}|${r.matrix_size}`;
-      if (!baselines.has(key) || r.median_ms < baselines.get(key)) {
-        baselines.set(key, r.median_ms);
+      if (!baseByAlgo.has(key) || r.median_ms < baseByAlgo.get(key)) {
+        baseByAlgo.set(key, r.median_ms);
+      }
+      if (!baseBySize.has(r.matrix_size) && (r.algorithm === 'seq_ikj' || r.algorithm === 'pthread_tiled')) {
+        baseBySize.set(r.matrix_size, r.median_ms);
       }
     }
   }
-  const sizeBaselines = new Map();
-  for (const r of rows) {
-    if (r.threads === 1 && (r.algorithm === 'seq_ikj' || r.algorithm === 'pthread_tiled' || r.algorithm === 'pthread_ikj')) {
-      if (!sizeBaselines.has(r.matrix_size)) sizeBaselines.set(r.matrix_size, r.median_ms);
-    }
-  }
-
   return rows.map(r => {
-    const base = baselines.get(`${r.algorithm}|${r.matrix_size}`) ?? sizeBaselines.get(r.matrix_size) ?? null;
-    const speedup = (base && r.median_ms > 0) ? (base / r.median_ms) : null;
-    const efficiency = (speedup !== null) ? (speedup / r.threads) * 100.0 : null;
+    const base = baseByAlgo.get(`${r.algorithm}|${r.matrix_size}`) ?? baseBySize.get(r.matrix_size) ?? null;
+    const speedup = base && r.median_ms > 0 ? base / r.median_ms : null;
+    const efficiency = speedup !== null ? (speedup / r.threads) * 100.0 : null;
     return { ...r, speedup, efficiency };
   });
 }
 
-function setChart1Mode(mode) {
-  chart1Mode = mode;
-  document.getElementById('modeGflops').classList.toggle('active', mode === 'gflops');
-  document.getElementById('modeSpeedup').classList.toggle('active', mode === 'speedup');
-  document.getElementById('chart1Title').textContent =
-    mode === 'gflops' ? 'Throughput (GFLOPS) vs. Thread Count' : 'Speedup vs. Thread Count';
-  redrawAll();
-}
-
-function setChart2Mode(mode) {
-  chart2Mode = mode;
-  document.getElementById('modeCtx').classList.toggle('active', mode === 'ctx');
-  document.getElementById('modeEff').classList.toggle('active', mode === 'efficiency');
-  document.getElementById('chart2Title').textContent =
-    mode === 'ctx' ? 'OS Context Switches vs. Threads' : 'Parallel Efficiency (%) vs. Threads';
-  redrawAll();
-}
-
-function redrawAll() {
-  const enriched = computeDerived(results);
-  renderKpis(enriched);
-  renderTable(enriched);
-  drawLineChart('chart1', enriched, chart1Mode);
-  drawLineChart('chart2', enriched, chart2Mode);
-}
-
-function renderKpis(rows) {
-  if (!rows.length) {
-    document.getElementById('kpiGflops').textContent = '—';
-    document.getElementById('kpiGflopsSub').textContent = 'Run a benchmark';
-    document.getElementById('kpiSpeedup').textContent = '—';
-    document.getElementById('kpiSpeedupSub').textContent = 'vs 1-thread baseline';
-    document.getElementById('kpiFastest').textContent = '—';
-    document.getElementById('kpiFastestSub').textContent = '—';
-    document.getElementById('kpiVerify').textContent = '—';
-    document.getElementById('kpiVerifySub').textContent = 'Numerical accuracy';
-    return;
-  }
-  const bestGf = rows.reduce((a, b) => b.gflops > a.gflops ? b : a, rows[0]);
-  document.getElementById('kpiGflops').textContent = bestGf.gflops.toFixed(2) + ' GF/s';
-  document.getElementById('kpiGflopsSub').textContent = `${bestGf.algorithm} · N=${bestGf.matrix_size} · T=${bestGf.threads}`;
-
-  const withSp = rows.filter(r => r.speedup !== null);
-  if (withSp.length) {
-    const bestSp = withSp.reduce((a, b) => b.speedup > a.speedup ? b : a, withSp[0]);
-    document.getElementById('kpiSpeedup').textContent = bestSp.speedup.toFixed(2) + '×';
-    document.getElementById('kpiSpeedupSub').textContent = `${bestSp.algorithm} · T=${bestSp.threads} (${bestSp.efficiency.toFixed(0)}% eff)`;
-  } else {
-    document.getElementById('kpiSpeedup').textContent = 'N/A';
-    document.getElementById('kpiSpeedupSub').textContent = 'Include T=1 to compute speedup';
-  }
-
-  const fastest = rows.reduce((a, b) => b.median_ms < a.median_ms ? b : a, rows[0]);
-  document.getElementById('kpiFastest').textContent = fastest.median_ms.toFixed(2) + ' ms';
-  document.getElementById('kpiFastestSub').textContent = `${fastest.algorithm} · N=${fastest.matrix_size} · T=${fastest.threads}`;
-
-  const verified = rows.filter(r => r.verified);
-  if (!verified.length) {
-    document.getElementById('kpiVerify').textContent = 'Unchecked';
-    document.getElementById('kpiVerifySub').textContent = 'Enable Verify checkbox';
-  } else {
-    const failed = verified.filter(r => !r.verify_passed).length;
-    const maxErr = Math.max(...verified.map(r => r.max_abs_error));
-    document.getElementById('kpiVerify').textContent = failed === 0 ? `PASS (${verified.length}/${verified.length})` : `FAIL (${failed})`;
-    document.getElementById('kpiVerifySub').textContent = `max abs err: ${maxErr.toExponential(1)}`;
-  }
+function render() {
+  const rows = enrich(results);
+  renderTable(rows);
+  drawChart(rows);
 }
 
 function renderTable(rows) {
   document.getElementById('rowCount').textContent = rows.length;
   const tbody = document.getElementById('resultsBody');
   if (!rows.length) {
-    tbody.innerHTML = '<tr><td colspan="13" style="text-align:center;color:var(--muted);padding:26px;">No runs yet. Click <strong>Run Benchmark</strong> or load saved CSV results.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="13" class="muted" style="text-align:center;padding:24px;">No benchmark data yet.</td></tr>';
     return;
   }
   tbody.innerHTML = rows.slice().reverse().map(r => {
-    const color = COLORS[r.algorithm] || '#38bdf8';
-    const vBadge = !r.verified
-      ? '<span class="badge badge-na">—</span>'
+    const vCell = !r.verified
+      ? '<span class="muted">-</span>'
       : (r.verify_passed
-        ? `<span class="badge badge-pass" title="max err ${r.max_abs_error.toExponential(2)}">PASS</span>`
-        : `<span class="badge badge-fail" title="max err ${r.max_abs_error.toExponential(2)}">FAIL</span>`);
+        ? `<span class="pass" title="max_abs_error=${r.max_abs_error.toExponential(2)}">PASS</span>`
+        : `<span class="fail" title="max_abs_error=${r.max_abs_error.toExponential(2)}">FAIL</span>`);
     return `<tr>
-      <td><span class="swatch" style="display:inline-block;background:${color};margin-right:7px;"></span>${r.algorithm}</td>
+      <td class="mono"><span class="dot" style="background:${COLORS[r.algorithm] || '#171717'};margin-right:6px;"></span>${r.algorithm}</td>
       <td>${r.matrix_size}</td>
       <td>${r.threads}</td>
       <td>${r.block_size}</td>
-      <td>${r.affinity}</td>
+      <td class="mono">${r.affinity}</td>
       <td><strong>${r.median_ms.toFixed(2)}</strong></td>
-      <td>±${r.stddev_ms.toFixed(2)}</td>
-      <td style="color:#38bdf8;font-weight:600;">${r.gflops.toFixed(2)}</td>
-      <td>${r.speedup !== null ? r.speedup.toFixed(2) + '×' : '—'}</td>
-      <td>${r.efficiency !== null ? r.efficiency.toFixed(1) + '%' : '—'}</td>
+      <td class="muted">±${r.stddev_ms.toFixed(2)}</td>
+      <td>${r.gflops.toFixed(2)}</td>
+      <td>${r.speedup !== null ? r.speedup.toFixed(2) + 'x' : '-'}</td>
+      <td>${r.efficiency !== null ? r.efficiency.toFixed(1) + '%' : '-'}</td>
       <td>${r.user_ms.toFixed(1)} / ${r.sys_ms.toFixed(1)}</td>
       <td>${r.vol_ctx_switches.toFixed(0)} / ${r.invol_ctx_switches.toFixed(0)}</td>
-      <td>${vBadge}</td>
+      <td>${vCell}</td>
     </tr>`;
   }).join('');
 }
 
-function drawLineChart(canvasId, rows, mode) {
-  const canvas = document.getElementById(canvasId);
+function drawChart(rows) {
+  const canvas = document.getElementById('chart');
   const dpr = window.devicePixelRatio || 1;
   const rect = canvas.getBoundingClientRect();
   canvas.width = Math.max(300, Math.floor(rect.width * dpr));
-  canvas.height = Math.max(220, Math.floor(rect.height * dpr));
+  canvas.height = Math.max(240, Math.floor(rect.height * dpr));
   const ctx = canvas.getContext('2d');
   ctx.scale(dpr, dpr);
+
   const W = rect.width;
   const H = rect.height;
-
-  ctx.fillStyle = '#0f172a';
+  ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, W, H);
 
-  // Filter to latest matrix size if multiple sizes exist, so thread curves are clean
   if (!rows.length) {
-    ctx.fillStyle = '#64748b';
-    ctx.font = '13px Inter, system-ui, sans-serif';
+    ctx.fillStyle = '#737373';
+    ctx.font = '13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Run a benchmark to plot live data', W / 2, H / 2);
+    ctx.fillText('Run a benchmark or load benchmark.csv to plot results.', W / 2, H / 2);
     return;
   }
 
+  // Plot runs matching the most recent matrix size (and affinity if single)
   const targetSize = rows[rows.length - 1].matrix_size;
   const subset = rows.filter(r => r.matrix_size === targetSize);
   const xCats = [...new Set(subset.map(r => r.threads))].sort((a, b) => a - b);
+  const multiAff = new Set(subset.map(r => r.affinity)).size > 1;
 
-  // Group by algorithm + affinity (so affinity presets plot separate lines cleanly)
-  const affinitiesPresent = new Set(subset.map(r => r.affinity));
-  const multiAff = affinitiesPresent.size > 1;
   const seriesMap = new Map();
-
   for (const r of subset) {
     let val = null;
     if (mode === 'gflops') val = r.gflops;
     else if (mode === 'speedup') val = r.speedup;
-    else if (mode === 'ctx') val = r.vol_ctx_switches + r.invol_ctx_switches;
     else if (mode === 'efficiency') val = r.efficiency;
+    else if (mode === 'ctx') val = r.vol_ctx_switches + r.invol_ctx_switches;
     if (val === null) continue;
 
     const key = multiAff ? `${r.algorithm} (${r.affinity})` : r.algorithm;
@@ -774,36 +575,33 @@ function drawLineChart(canvasId, rows, mode) {
     seriesMap.get(key).pts.set(r.threads, val);
   }
 
-  const seriesEntries = [...seriesMap.entries()];
-  if (!seriesEntries.length) {
-    ctx.fillStyle = '#64748b';
-    ctx.font = '13px Inter, system-ui, sans-serif';
+  const entries = [...seriesMap.entries()];
+  if (!entries.length) {
+    ctx.fillStyle = '#737373';
+    ctx.font = '13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Include a 1-thread baseline to display this metric', W / 2, H / 2);
+    ctx.fillText('Include T=1 to compute Speedup / Efficiency.', W / 2, H / 2);
     return;
   }
 
-  const pad = { l: 56, r: 20, t: 36, b: 44 };
+  const pad = { l: 60, r: 175, t: 24, b: 44 };
   const pw = W - pad.l - pad.r;
   const ph = H - pad.t - pad.b;
 
   let maxY = 1;
-  for (const [, s] of seriesEntries) {
+  for (const [, s] of entries) {
     for (const v of s.pts.values()) maxY = Math.max(maxY, v);
   }
   maxY *= 1.15;
 
-  const sx = t => {
-    if (xCats.length === 1) return pad.l + pw / 2;
-    return pad.l + (xCats.indexOf(t) / (xCats.length - 1)) * pw;
-  };
+  const sx = t => (xCats.length === 1 ? pad.l + pw / 2 : pad.l + (xCats.indexOf(t) / (xCats.length - 1)) * pw);
   const sy = v => pad.t + ph - (v / maxY) * ph;
 
-  // Grid & Y labels
-  ctx.strokeStyle = '#1e293b';
+  // Gridlines + Y ticks
+  ctx.strokeStyle = '#efefef';
   ctx.lineWidth = 1;
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '11px Inter, system-ui, sans-serif';
+  ctx.fillStyle = '#525252';
+  ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
   ctx.textAlign = 'right';
   for (let i = 0; i <= 5; i++) {
     const v = (maxY * i) / 5;
@@ -812,95 +610,95 @@ function drawLineChart(canvasId, rows, mode) {
     ctx.fillText(maxY < 20 ? v.toFixed(1) : v.toFixed(0), pad.l - 8, y + 4);
   }
 
-  // X labels
+  // Axes
+  ctx.strokeStyle = '#a3a3a3';
+  ctx.beginPath();
+  ctx.moveTo(pad.l, pad.t);
+  ctx.lineTo(pad.l, pad.t + ph);
+  ctx.lineTo(pad.l + pw, pad.t + ph);
+  ctx.stroke();
+
+  // X ticks
   ctx.textAlign = 'center';
   for (const t of xCats) {
-    const x = sx(t);
-    ctx.fillText(`T=${t}`, x, pad.t + ph + 18);
+    ctx.fillText(String(t), sx(t), pad.t + ph + 18);
   }
+  ctx.fillStyle = '#404040';
+  ctx.font = '12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText(`Threads (N = ${targetSize})`, pad.l + pw / 2, pad.t + ph + 36);
 
-  // Hardware markers: physical cores & logical CPUs
-  const markers = [
-    { t: sysInfo.physical_cores, label: `${sysInfo.physical_cores}C Phys`, color: '#10b981' },
-    { t: sysInfo.logical_cpus, label: `${sysInfo.logical_cpus}T SMT`, color: '#f59e0b' },
-  ];
-  for (const m of markers) {
-    if (xCats.includes(m.t) && xCats.length > 1) {
-      const x = sx(m.t);
+  // Physical core / SMT reference markers
+  if (xCats.length > 1) {
+    for (const [t, lbl] of [[sysInfo.physical_cores, `${sysInfo.physical_cores}C phys`], [sysInfo.logical_cpus, `${sysInfo.logical_cpus}T SMT`]]) {
+      if (!xCats.includes(t)) continue;
+      const x = sx(t);
       ctx.save();
       ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = m.color;
+      ctx.strokeStyle = '#a3a3a3';
       ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ph); ctx.stroke();
-      ctx.fillStyle = m.color;
-      ctx.font = '600 10px Inter, system-ui, sans-serif';
+      ctx.fillStyle = '#525252';
+      ctx.font = '10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.textAlign = 'left';
-      ctx.fillText(m.label, x + 4, pad.t + 12);
+      ctx.fillText(lbl, x + 4, pad.t + 12);
       ctx.restore();
     }
   }
 
-  // Series lines or bars (if only 1 thread count selected, draw clean bars!)
-  const affPalette = { none: '#94a3b8', physical: '#10b981', packed: '#f97316' };
+  const affColors = { none: '#737373', physical: '#15803d', packed: '#b45309' };
+
   if (xCats.length === 1) {
-    const bw = Math.min(44, (pw * 0.72) / seriesEntries.length);
-    const gap = 10;
-    const totalW = seriesEntries.length * bw + (seriesEntries.length - 1) * gap;
+    const bw = Math.min(48, (pw * 0.7) / entries.length);
+    const gap = 12;
+    const totalW = entries.length * bw + (entries.length - 1) * gap;
     let bx = pad.l + (pw - totalW) / 2;
-    for (const [label, s] of seriesEntries) {
+    for (const [label, s] of entries) {
       const val = s.pts.get(xCats[0]);
-      const col = multiAff ? (affPalette[s.aff] || '#38bdf8') : (COLORS[s.algo] || '#38bdf8');
+      const col = multiAff ? (affColors[s.aff] || '#171717') : (COLORS[s.algo] || '#171717');
       const y = sy(val);
       ctx.fillStyle = col;
       ctx.fillRect(bx, y, bw, pad.t + ph - y);
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = '600 10px Inter, system-ui, sans-serif';
+      ctx.fillStyle = '#262626';
+      ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.textAlign = 'center';
       ctx.fillText(val.toFixed(1), bx + bw / 2, y - 5);
-      ctx.fillStyle = '#94a3b8';
-      ctx.fillText(label.replace('pthread_', 'pt_'), bx + bw / 2, pad.t + ph + 32);
       bx += bw + gap;
     }
   } else {
-    seriesEntries.forEach(([label, s], idx) => {
-      const col = multiAff ? (affPalette[s.aff] || '#38bdf8') : (COLORS[s.algo] || '#38bdf8');
+    for (const [, s] of entries) {
+      const col = multiAff ? (affColors[s.aff] || '#171717') : (COLORS[s.algo] || '#171717');
       const pts = xCats.filter(t => s.pts.has(t)).map(t => [sx(t), sy(s.pts.get(t))]);
       ctx.strokeStyle = col;
-      ctx.lineWidth = 2.4;
+      ctx.lineWidth = 2;
       ctx.beginPath();
       pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
       ctx.stroke();
 
       for (const [x, y] of pts) {
         ctx.fillStyle = col;
-        ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill();
       }
-    });
+    }
   }
 
-  // Top legend
-  let lx = pad.l;
-  ctx.font = '600 10.5px Inter, system-ui, sans-serif';
+  // Right-side legend
+  let ly = pad.t + 10;
+  const lx = pad.l + pw + 16;
+  ctx.font = '11.5px ui-monospace, SFMono-Regular, Menlo, monospace';
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#94a3b8';
-  ctx.fillText(`N=${targetSize} ·`, lx, 18);
-  lx += 54;
-  for (const [label, s] of seriesEntries) {
-    const col = multiAff ? (affPalette[s.aff] || '#38bdf8') : (COLORS[s.algo] || '#38bdf8');
-    if (lx > W - 90) break;
+  for (const [label, s] of entries) {
+    const col = multiAff ? (affColors[s.aff] || '#171717') : (COLORS[s.algo] || '#171717');
     ctx.fillStyle = col;
-    ctx.fillRect(lx, 10, 10, 10);
-    ctx.fillStyle = '#cbd5e1';
-    const short = label.replace('pthread_', 'pt_');
-    ctx.fillText(short, lx + 14, 18);
-    lx += ctx.measureText(short).width + 26;
+    ctx.fillRect(lx, ly - 7, 10, 10);
+    ctx.fillStyle = '#262626';
+    ctx.fillText(label, lx + 15, ly + 2);
+    ly += 20;
   }
 }
 
-function downloadCanvas(canvasId, filename) {
+function savePng() {
   const link = document.createElement('a');
-  link.download = filename;
-  link.href = document.getElementById(canvasId).toDataURL('image/png');
+  link.download = `matmul_${mode}.png`;
+  link.href = document.getElementById('chart').toDataURL('image/png');
   link.click();
 }
 
@@ -913,12 +711,9 @@ function exportCsv() {
     'verified','verify_passed','max_abs_error'
   ];
   const lines = [cols.join(',')];
-  for (const r of results) {
-    lines.push(cols.map(c => r[c]).join(','));
-  }
-  const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+  for (const r of results) lines.push(cols.map(c => r[c]).join(','));
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
+  a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
   a.download = 'matmul_benchmark_results.csv';
   a.click();
 }
