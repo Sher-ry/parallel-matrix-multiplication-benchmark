@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+<style>
+text { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; }
+.title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+.subtitle { font-size: 12px; fill: #475569; }
+.axis-label { font-size: 12px; font-weight: 600; fill: #334155; }
+.tick { font-size: 11px; fill: #475569; }
+.legend { font-size: 11px; fill: #1e293b; }
+.annot { font-size: 10.5px; font-weight: 600; fill: #475569; }
+</style>
+<rect width="920" height="500" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="34" class="title">OS Context Switches vs. Thread Count (N = 512)</text>
+<text x="28" y="52" class="subtitle">Average voluntary + involuntary context switches per trial measured via getrusage(RUSAGE_SELF)</text>
+<line x1="78" y1="432.0" x2="725" y2="432.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="436.0" text-anchor="end" class="tick">0</text>
+<line x1="78" y1="360.8" x2="725" y2="360.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="364.8" text-anchor="end" class="tick">100</text>
+<line x1="78" y1="289.6" x2="725" y2="289.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="293.6" text-anchor="end" class="tick">200</text>
+<line x1="78" y1="218.4" x2="725" y2="218.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="222.4" text-anchor="end" class="tick">300</text>
+<line x1="78" y1="147.2" x2="725" y2="147.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="151.2" text-anchor="end" class="tick">400</text>
+<line x1="78" y1="76.0" x2="725" y2="76.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="80.0" text-anchor="end" class="tick">500</text>
+<line x1="78.0" y1="76" x2="78.0" y2="432" stroke="#f1f5f9" stroke-width="1"/>
+<text x="78.0" y="452" text-anchor="middle" class="tick">1</text>
+<line x1="185.8" y1="76" x2="185.8" y2="432" stroke="#f1f5f9" stroke-width="1"/>
+<text x="185.8" y="452" text-anchor="middle" class="tick">2</text>
+<line x1="293.7" y1="76" x2="293.7" y2="432" stroke="#f1f5f9" stroke-width="1"/>
+<text x="293.7" y="452" text-anchor="middle" class="tick">4</text>
+<line x1="401.5" y1="76" x2="401.5" y2="432" stroke="#f1f5f9" stroke-width="1"/>
+<text x="401.5" y="452" text-anchor="middle" class="tick">6</text>
+<line x1="509.3" y1="76" x2="509.3" y2="432" stroke="#f1f5f9" stroke-width="1"/>
+<text x="509.3" y="452" text-anchor="middle" class="tick">8</text>
+<line x1="617.2" y1="76" x2="617.2" y2="432" stroke="#f1f5f9" stroke-width="1"/>
+<text x="617.2" y="452" text-anchor="middle" class="tick">16</text>
+<line x1="725.0" y1="76" x2="725.0" y2="432" stroke="#f1f5f9" stroke-width="1"/>
+<text x="725.0" y="452" text-anchor="middle" class="tick">32</text>
+<line x1="78" y1="76" x2="78" y2="432" stroke="#64748b" stroke-width="1.5"/>
+<line x1="78" y1="432" x2="725" y2="432" stroke="#64748b" stroke-width="1.5"/>
+<text x="401.5" y="482" text-anchor="middle" class="axis-label">Worker Thread Count (T)</text>
+<text x="22" y="254.0" text-anchor="middle" transform="rotate(-90 22 254.0)" class="axis-label">Context Switches / Trial</text>
+<line x1="293.7" y1="76" x2="293.7" y2="432" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="298.7" y="90" class="annot" fill="#0f766e">4 Physical Cores</text>
+<line x1="509.3" y1="76" x2="509.3" y2="432" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="514.3" y="90" class="annot" fill="#b45309">8 Logical (HT)</text>
+<polyline fill="none" stroke="#f59e0b" stroke-width="2.6" points="78.0,389.5 185.8,399.2 293.7,410.4 401.5,396.9 509.3,347.5 617.2,234.8 725.0,194.4"/>
+<circle cx="78.0" cy="389.5" r="4.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="185.8" cy="399.2" r="4.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="293.7" cy="410.4" r="4.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="401.5" cy="396.9" r="4.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="509.3" cy="347.5" r="4.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="617.2" cy="234.8" r="4.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="725.0" cy="194.4" r="4.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="743" y1="86" x2="763" y2="86" stroke="#f59e0b" stroke-width="3"/>
+<circle cx="753" cy="86" r="3.5" fill="#f59e0b"/>
+<text x="771" y="90" class="legend">Pthreads Naive</text>
+<polyline fill="none" stroke="#10b981" stroke-width="2.6" points="78.0,425.8 185.8,425.1 293.7,427.0 401.5,422.3 509.3,419.9 617.2,392.8 725.0,374.1"/>
+<circle cx="78.0" cy="425.8" r="4.2" fill="#10b981" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="185.8" cy="425.1" r="4.2" fill="#10b981" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="293.7" cy="427.0" r="4.2" fill="#10b981" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="401.5" cy="422.3" r="4.2" fill="#10b981" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="509.3" cy="419.9" r="4.2" fill="#10b981" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="617.2" cy="392.8" r="4.2" fill="#10b981" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="725.0" cy="374.1" r="4.2" fill="#10b981" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="743" y1="110" x2="763" y2="110" stroke="#10b981" stroke-width="3"/>
+<circle cx="753" cy="110" r="3.5" fill="#10b981"/>
+<text x="771" y="114" class="legend">Pthreads i-k-j</text>
+<polyline fill="none" stroke="#6366f1" stroke-width="2.6" points="78.0,427.0 185.8,425.4 293.7,424.4 401.5,419.9 509.3,417.0 617.2,392.4 725.0,366.5"/>
+<circle cx="78.0" cy="427.0" r="4.2" fill="#6366f1" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="185.8" cy="425.4" r="4.2" fill="#6366f1" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="293.7" cy="424.4" r="4.2" fill="#6366f1" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="401.5" cy="419.9" r="4.2" fill="#6366f1" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="509.3" cy="417.0" r="4.2" fill="#6366f1" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="617.2" cy="392.4" r="4.2" fill="#6366f1" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="725.0" cy="366.5" r="4.2" fill="#6366f1" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="743" y1="134" x2="763" y2="134" stroke="#6366f1" stroke-width="3"/>
+<circle cx="753" cy="134" r="3.5" fill="#6366f1"/>
+<text x="771" y="138" class="legend">Pthreads Tiled</text>
+<polyline fill="none" stroke="#ec4899" stroke-width="2.6" points="78.0,421.1 185.8,424.2 293.7,426.8 401.5,425.6 509.3,409.0 617.2,380.0 725.0,193.0"/>
+<circle cx="78.0" cy="421.1" r="4.2" fill="#ec4899" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="185.8" cy="424.2" r="4.2" fill="#ec4899" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="293.7" cy="426.8" r="4.2" fill="#ec4899" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="401.5" cy="425.6" r="4.2" fill="#ec4899" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="509.3" cy="409.0" r="4.2" fill="#ec4899" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="617.2" cy="380.0" r="4.2" fill="#ec4899" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="725.0" cy="193.0" r="4.2" fill="#ec4899" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="743" y1="158" x2="763" y2="158" stroke="#ec4899" stroke-width="3"/>
+<circle cx="753" cy="158" r="3.5" fill="#ec4899"/>
+<text x="771" y="162" class="legend">Thread Pool Tiled</text>
+<polyline fill="none" stroke="#ef4444" stroke-width="2.6" points="78.0,416.6 185.8,397.4 293.7,411.8 401.5,414.7 509.3,357.5 617.2,246.9 725.0,163.1"/>
+<circle cx="78.0" cy="416.6" r="4.2" fill="#ef4444" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="185.8" cy="397.4" r="4.2" fill="#ef4444" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="293.7" cy="411.8" r="4.2" fill="#ef4444" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="401.5" cy="414.7" r="4.2" fill="#ef4444" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="509.3" cy="357.5" r="4.2" fill="#ef4444" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="617.2" cy="246.9" r="4.2" fill="#ef4444" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="725.0" cy="163.1" r="4.2" fill="#ef4444" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="743" y1="182" x2="763" y2="182" stroke="#ef4444" stroke-width="3"/>
+<circle cx="753" cy="182" r="3.5" fill="#ef4444"/>
+<text x="771" y="186" class="legend">False Sharing</text>
+</svg>

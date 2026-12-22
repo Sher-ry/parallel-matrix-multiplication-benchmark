@@ -1,0 +1,21 @@
+# Build outputs
+build/
+cmake-build-*/
+*.o
+*.obj
+*.a
+*.so
+matmul_bench
+
+# Python bytecode & virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editor / OS clutter
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*~

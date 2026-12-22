@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+<style>
+text { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; }
+.title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+.subtitle { font-size: 12px; fill: #475569; }
+.axis-label { font-size: 12px; font-weight: 600; fill: #334155; }
+.tick { font-size: 11px; fill: #475569; }
+.legend { font-size: 11px; fill: #1e293b; }
+.annot { font-size: 10.5px; font-weight: 600; fill: #475569; }
+</style>
+<rect width="920" height="500" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="34" class="title">Cache Tile Size Sensitivity (pthread_tiled, N = 512, T = 4)</text>
+<text x="28" y="52" class="subtitle">32x32 tiles occupy 24 KB (3 x 8 KB) fitting inside i7-6820HQ&#x27;s 32 KB per-core L1d cache</text>
+<line x1="78" y1="432.0" x2="725" y2="432.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="436.0" text-anchor="end" class="tick">0</text>
+<line x1="78" y1="360.8" x2="725" y2="360.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="364.8" text-anchor="end" class="tick">10</text>
+<line x1="78" y1="289.6" x2="725" y2="289.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="293.6" text-anchor="end" class="tick">20</text>
+<line x1="78" y1="218.4" x2="725" y2="218.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="222.4" text-anchor="end" class="tick">30</text>
+<line x1="78" y1="147.2" x2="725" y2="147.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="151.2" text-anchor="end" class="tick">40</text>
+<line x1="78" y1="76.0" x2="725" y2="76.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="80.0" text-anchor="end" class="tick">50</text>
+<line x1="78.0" y1="76" x2="78.0" y2="432" stroke="#f1f5f9" stroke-width="1"/>
+<text x="78.0" y="452" text-anchor="middle" class="tick">8</text>
+<line x1="207.4" y1="76" x2="207.4" y2="432" stroke="#f1f5f9" stroke-width="1"/>
+<text x="207.4" y="452" text-anchor="middle" class="tick">16</text>
+<line x1="336.8" y1="76" x2="336.8" y2="432" stroke="#f1f5f9" stroke-width="1"/>
+<text x="336.8" y="452" text-anchor="middle" class="tick">32</text>
+<line x1="466.2" y1="76" x2="466.2" y2="432" stroke="#f1f5f9" stroke-width="1"/>
+<text x="466.2" y="452" text-anchor="middle" class="tick">64</text>
+<line x1="595.6" y1="76" x2="595.6" y2="432" stroke="#f1f5f9" stroke-width="1"/>
+<text x="595.6" y="452" text-anchor="middle" class="tick">128</text>
+<line x1="725.0" y1="76" x2="725.0" y2="432" stroke="#f1f5f9" stroke-width="1"/>
+<text x="725.0" y="452" text-anchor="middle" class="tick">256</text>
+<line x1="78" y1="76" x2="78" y2="432" stroke="#64748b" stroke-width="1.5"/>
+<line x1="78" y1="432" x2="725" y2="432" stroke="#64748b" stroke-width="1.5"/>
+<text x="401.5" y="482" text-anchor="middle" class="axis-label">Cache Block / Tile Size (B)</text>
+<text x="22" y="254.0" text-anchor="middle" transform="rotate(-90 22 254.0)" class="axis-label">Throughput (GFLOPS)</text>
+<line x1="336.8" y1="76" x2="336.8" y2="432" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="341.8" y="90" class="annot" fill="#0f766e">32 KB L1d Fit (B=32)</text>
+<polyline fill="none" stroke="#6366f1" stroke-width="2.6" points="78.0,307.0 207.4,248.5 336.8,215.5 466.2,243.3 595.6,258.4 725.0,210.9"/>
+<circle cx="78.0" cy="307.0" r="4.2" fill="#6366f1" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="207.4" cy="248.5" r="4.2" fill="#6366f1" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="336.8" cy="215.5" r="4.2" fill="#6366f1" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="466.2" cy="243.3" r="4.2" fill="#6366f1" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="595.6" cy="258.4" r="4.2" fill="#6366f1" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="725.0" cy="210.9" r="4.2" fill="#6366f1" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="743" y1="86" x2="763" y2="86" stroke="#6366f1" stroke-width="3"/>
+<circle cx="753" cy="86" r="3.5" fill="#6366f1"/>
+<text x="771" y="90" class="legend">Pthreads Tiled</text>
+</svg>
